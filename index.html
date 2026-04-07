@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KD Stores — Fast & Reliable Delivery | Port Harcourt</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & VARIABLES
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --navy:    #0a1628;
+  --navy2:   #0f2040;
+  --blue:    #1a4fd6;
+  --blue2:   #2563eb;
+  --sky:     #dbeafe;
+  --gold:    #c9930a;
+  --gold2:   #f5b832;
+  --white:   #ffffff;
+  --off:     #f7f9fc;
+  --light:   #eef2f9;
+  --muted:   #64748b;
+  --border:  #e2e8f0;
+  --text:    #1e293b;
+  --radius:  10px;
+  --shadow:  0 4px 24px rgba(10,22,40,0.10);
+  --shadow2: 0 12px 48px rgba(10,22,40,0.16);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button, input, select, textarea { font-family: inherit; }
+
+/* ═══════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════ */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.section { padding: 100px 0; }
+.section-alt { background: var(--off); }
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+.label::before {
+  content: '';
+  width: 20px; height: 2px;
+  background: var(--gold);
+  display: inline-block;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 540px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 14px 28px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(26,79,214,0.25);
+}
+.btn-primary:hover {
+  background: var(--blue2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26,79,214,0.3);
+}
+.btn-primary svg { width: 16px; height: 16px; }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--blue);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 13px 26px;
+  border-radius: 6px;
+  border: 2px solid var(--blue);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-outline:hover {
+  background: var(--blue);
+  color: white;
+}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0;
+  transition: all 0.3s;
+}
+.navbar.scrolled {
+  background: rgba(10,22,40,0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.nav-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+.nav-logo span {
+  color: var(--gold2);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.03em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--gold);
+  color: var(--navy) !important;
+  padding: 9px 20px;
+  border-radius: 6px;
+  font-weight: 700 !important;
+  font-size: 0.82rem !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--gold2) !important; color: var(--navy) !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  width: 24px; height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(26,79,214,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,79,214,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.hero-orb-1 { width: 600px; height: 600px; background: rgba(26,79,214,0.18); top: -150px; right: -100px; }
+.hero-orb-2 { width: 400px; height: 400px; background: rgba(201,147,10,0.08); bottom: -100px; left: -100px; }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+  padding-top: 100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  min-height: 100vh;
+}
+
+.hero-left { animation: fadeUp 0.9s ease both; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(26,79,214,0.2);
+  border: 1px solid rgba(26,79,214,0.4);
+  color: #93b4ff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--gold2);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.hero-headline {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.6rem, 5.5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.hero-headline em {
+  font-style: italic;
+  color: var(--gold2);
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.8;
+  max-width: 440px;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+.hero-whatsapp:hover { color: white; }
+.hero-whatsapp .wa-icon {
+  width: 36px; height: 36px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 52px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  flex-wrap: wrap;
+}
+.stat-item {}
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--white);
+  line-height: 1;
+}
+.stat-num span { color: var(--gold2); }
+.stat-label {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeUp 0.9s 0.2s ease both;
+}
+
+.hero-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 22px 24px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.hero-card:hover {
+  border-color: rgba(26,79,214,0.5);
+  transform: translateX(6px);
+}
+.hero-card .hc-icon {
+  width: 48px; height: 48px;
+  background: rgba(26,79,214,0.2);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.hero-card .hc-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 3px;
+}
+.hero-card .hc-sub {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+}
+
+.hero-trust {
+  background: rgba(201,147,10,0.1);
+  border: 1px solid rgba(201,147,10,0.25);
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hero-trust .ht-icon { font-size: 1.6rem; }
+.hero-trust .ht-text {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.5;
+}
+.hero-trust .ht-text strong { color: var(--gold2); display: block; }
+
+/* ═══════════════════════════════════════════
+   TICKER
+═══════════════════════════════════════════ */
+.ticker {
+  background: var(--blue);
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-flex;
+  animation: ticker 25s linear infinite;
+}
+.ticker-item {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+  padding: 0 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.ticker-item::after {
+  content: '◆';
+  color: var(--gold2);
+  font-size: 0.5rem;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-box-main {
+  background: var(--navy);
+  border-radius: 16px;
+  padding: 50px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.about-box-main::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--blue), var(--gold));
+}
+.about-box-icon { font-size: 4rem; margin-bottom: 16px; }
+.about-box-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: white;
+  margin-bottom: 10px;
+}
+.about-box-sub {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+}
+.about-float {
+  position: absolute;
+  background: white;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.about-float.f1 { bottom: -20px; left: -20px; }
+.about-float.f2 { top: -16px; right: -16px; }
+.about-float .af-icon { font-size: 1.2rem; }
+
+.about-text .section-sub { margin-bottom: 28px; }
+.about-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 28px;
+}
+.pillar-item {
+  background: var(--light);
+  border-radius: 10px;
+  padding: 16px;
+  border-left: 3px solid var(--blue);
+}
+.pillar-icon { font-size: 1.3rem; margin-bottom: 6px; }
+.pillar-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+.pillar-sub { font-size: 0.75rem; color: var(--muted); }
+
+/* ═══════════════════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════════════════ */
+.how-header { text-align: center; margin-bottom: 60px; }
+.how-header .section-sub { margin: 0 auto; }
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  position: relative;
+}
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: calc(16.66% + 20px);
+  right: calc(16.66% + 20px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--gold), var(--blue));
+  z-index: 0;
+}
+
+.step-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 36px 28px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.step-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow2);
+  border-color: var(--blue);
+}
+.step-number {
+  width: 56px; height: 56px;
+  background: var(--navy);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  color: var(--gold2);
+  margin: 0 auto 20px;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px var(--navy);
+}
+.step-icon { font-size: 2.4rem; margin-bottom: 14px; }
+.step-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.step-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+.step-note {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: rgba(201,147,10,0.08);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ═══════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════ */
+.services-header { text-align: center; margin-bottom: 56px; }
+.services-header .section-sub { margin: 0 auto; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.service-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 32px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow2);
+  border-color: transparent;
+}
+.service-card:hover::after { transform: scaleX(1); }
+.service-card.featured {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
+}
+.service-card.featured::after { background: var(--gold2); }
+
+.service-icon {
+  width: 56px; height: 56px;
+  background: var(--light);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+.service-card.featured .service-icon {
+  background: rgba(255,255,255,0.1);
+}
+.service-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.service-card.featured .service-title { color: white; }
+.service-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+.service-card.featured .service-desc { color: rgba(255,255,255,0.6); }
+.service-features { list-style: none; }
+.service-features li {
+  font-size: 0.82rem;
+  color: var(--text);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.service-card.featured .service-features li {
+  color: rgba(255,255,255,0.75);
+  border-color: rgba(255,255,255,0.1);
+}
+.service-features li:last-child { border-bottom: none; }
+.service-features li::before {
+  content: '✓';
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.service-card.featured .service-features li::before { color: var(--gold2); }
+
+/* ═══════════════════════════════════════════
+   PRICING
+═══════════════════════════════════════════ */
+.pricing-header { text-align: center; margin-bottom: 56px; }
+.pricing-note-banner {
+  background: var(--sky);
+  border: 1px solid rgba(26,79,214,0.2);
+  border-radius: 12px;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.pricing-note-banner .pnb-icon { font-size: 1.8rem; flex-shrink: 0; }
+.pricing-note-banner p { font-size: 0.88rem; color: var(--navy); line-height: 1.6; }
+.pricing-note-banner strong { color: var(--blue); }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 32px;
+}
+.price-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+}
+.price-card.popular {
+  background: var(--navy);
+  border-color: var(--navy);
+  transform: scale(1.03);
+  box-shadow: var(--shadow2);
+}
+.popular-badge {
+  position: absolute;
+  top: -12px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+.price-card:not(.popular):hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow2);
+  border-color: var(--blue);
+}
+.price-range-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.price-card.popular .price-range-label { color: var(--gold2); }
+.price-distance {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.price-card.popular .price-distance { color: white; }
+.price-amount {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+.price-card.popular .price-amount { color: var(--gold2); }
+.price-from { font-size: 0.75rem; color: var(--muted); margin-bottom: 20px; }
+.price-card.popular .price-from { color: rgba(255,255,255,0.4); }
+.price-features { list-style: none; text-align: left; }
+.price-features li {
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.price-card.popular .price-features li {
+  color: rgba(255,255,255,0.6);
+  border-color: rgba(255,255,255,0.08);
+}
+.price-features li:last-child { border: none; }
+.price-features li::before {
+  content: '→';
+  color: var(--blue);
+  font-weight: 700;
+}
+.price-card.popular .price-features li::before { color: var(--gold2); }
+
+.pricing-disclaimer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--light);
+  border-radius: 8px;
+  padding: 14px 20px;
+}
+.pricing-disclaimer strong { color: var(--navy); }
+
+/* ═══════════════════════════════════════════
+   DELIVERY FORM
+═══════════════════════════════════════════ */
+.form-section { background: var(--navy); }
+.form-section .label { color: var(--gold2); }
+.form-section .section-title { color: white; }
+.form-section .section-sub { color: rgba(255,255,255,0.5); }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.form-info-cards { display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+.form-info-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.fi-icon {
+  width: 42px; height: 42px;
+  background: rgba(26,79,214,0.25);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.fi-title { font-size: 0.85rem; font-weight: 600; color: white; margin-bottom: 2px; }
+.fi-sub { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+
+.delivery-form {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+}
+.form-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.form-subtitle {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 0.88rem;
+  color: var(--text);
+  background: var(--off);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(26,79,214,0.1);
+  background: white;
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+.form-submit {
+  width: 100%;
+  background: var(--blue);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 6px;
+}
+.form-submit:hover {
+  background: var(--blue2);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(26,79,214,0.3);
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+.contact-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 36px 28px;
+  text-align: center;
+  transition: all 0.3s;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+}
+.contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow2);
+  border-color: var(--blue);
+}
+.cc-icon-wrap {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  margin: 0 auto 18px;
+}
+.cc-icon-wrap.green { background: rgba(37,211,102,0.12); }
+.cc-icon-wrap.blue  { background: rgba(26,79,214,0.1); }
+.cc-icon-wrap.gold  { background: rgba(201,147,10,0.1); }
+.cc-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.cc-value {
+  font-size: 0.9rem;
+  color: var(--blue);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.cc-note { font-size: 0.75rem; color: var(--muted); }
+
+.address-bar {
+  background: var(--light);
+  border-radius: 12px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+.address-bar .ab-icon { font-size: 1.6rem; }
+.address-bar .ab-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.address-bar .ab-addr {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.6);
+  padding: 60px 0 30px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-brand .f-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.8rem;
+  color: white;
+  margin-bottom: 12px;
+}
+.footer-brand .f-logo span { color: var(--gold2); }
+.footer-brand p { font-size: 0.85rem; line-height: 1.75; max-width: 260px; }
+.footer-brand .f-slogan {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  border: 1px solid rgba(201,147,10,0.3);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.footer-col h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 18px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.55);
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: white; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer-bottom p { font-size: 0.78rem; }
+.footer-bottom .fb-right {
+  display: flex;
+  gap: 20px;
+}
+.footer-bottom .fb-right a {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+  transition: color 0.2s;
+}
+.footer-bottom .fb-right a:hover { color: white; }
+
+/* ═══════════════════════════════════════════
+   FLOATING WHATSAPP
+═══════════════════════════════════════════ */
+.float-wa {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  width: 56px; height: 56px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  cursor: pointer;
+  z-index: 999;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+}
+.float-wa:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 28px rgba(37,211,102,0.5);
+}
+.float-wa svg { width: 28px; height: 28px; fill: white; }
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; padding-top: 140px; min-height: auto; padding-bottom: 60px; }
+  .hero-right { display: none; }
+  .about-grid, .form-grid { grid-template-columns: 1fr; gap: 40px; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .steps-grid::before { display: none; }
+  .services-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .price-card.popular { transform: none; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  .form-row { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">KD <span>Stores</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#request" class="nav-cta">Request Delivery</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Now Serving Port Harcourt & Beyond
+      </div>
+      <h1 class="hero-headline">
+        Fast &amp; Reliable<br>Delivery You <em>Can Trust</em>
+      </h1>
+      <p class="hero-sub">
+        KD Stores delivers your personal packages and business goods safely, on time, every time. Drop off at our office or request a pickup — we handle the rest.
+      </p>
+      <div class="hero-actions">
+        <a href="#request" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Request Delivery
+        </a>
+        <a href="https://wa.me/2348102522695" target="_blank" class="hero-whatsapp">
+          <div class="wa-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.14 1.535 5.879L0 24l6.305-1.513A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.371l-.359-.214-3.744.898.934-3.626-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          </div>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">500<span>+</span></div>
+          <div class="stat-label">Deliveries Made</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">98<span>%</span></div>
+          <div class="stat-label">On-Time Rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">24<span>h</span></div>
+          <div class="stat-label">Avg. Turnaround</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hc-icon">📦</div>
+        <div>
+          <div class="hc-title">Personal Package Delivery</div>
+          <div class="hc-sub">Documents, parcels, gifts & more</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-icon">🏢</div>
+        <div>
+          <div class="hc-title">Business Goods Delivery</div>
+          <div class="hc-sub">Bulk orders, stock & commercial items</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-icon">🛵</div>
+        <div>
+          <div class="hc-title">Pickup Service Available</div>
+          <div class="hc-sub">We come to you (extra charge applies)</div>
+        </div>
+      </div>
+      <div class="hero-trust">
+        <div class="ht-icon">📍</div>
+        <div class="ht-text">
+          <strong>ITC Park, Waterlines, Port Harcourt</strong>
+          Visit our office or request delivery online
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TICKER ══════════ -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Fast Delivery</span>
+    <span class="ticker-item">Reliable Service</span>
+    <span class="ticker-item">Individuals & Businesses</span>
+    <span class="ticker-item">Port Harcourt & Beyond</span>
+    <span class="ticker-item">Pickup Available</span>
+    <span class="ticker-item">Distance-Based Pricing</span>
+    <span class="ticker-item">Safe & Secure</span>
+    <span class="ticker-item">KD Stores</span>
+    <span class="ticker-item">Fast Delivery</span>
+    <span class="ticker-item">Reliable Service</span>
+    <span class="ticker-item">Individuals & Businesses</span>
+    <span class="ticker-item">Port Harcourt & Beyond</span>
+    <span class="ticker-item">Pickup Available</span>
+    <span class="ticker-item">Distance-Based Pricing</span>
+    <span class="ticker-item">Safe & Secure</span>
+    <span class="ticker-item">KD Stores</span>
+  </div>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-box-main">
+          <div class="about-box-icon">🚚</div>
+          <div class="about-box-title">KD Stores Delivery</div>
+          <div class="about-box-sub">Connecting senders and recipients across Port Harcourt with speed, care, and reliability.</div>
+        </div>
+        <div class="about-float f1">
+          <div class="af-icon">✅</div>
+          <div>Trusted by individuals & businesses</div>
+        </div>
+        <div class="about-float f2">
+          <div class="af-icon">📍</div>
+          <div>Port Harcourt, Nigeria</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="label">About KD Stores</div>
+        <h2 class="section-title">Your Trusted Delivery Partner in Port Harcourt</h2>
+        <p class="section-sub">
+          KD Stores is a professional delivery service based in ITC Park, Waterlines, Port Harcourt. We specialize in the safe and timely delivery of personal packages and business goods — giving our customers peace of mind from pickup to drop-off.
+        </p>
+        <div class="about-pillars">
+          <div class="pillar-item">
+            <div class="pillar-icon">⚡</div>
+            <div class="pillar-title">Speed</div>
+            <div class="pillar-sub">Quick turnaround on all deliveries</div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">🔒</div>
+            <div class="pillar-title">Security</div>
+            <div class="pillar-sub">Your items are handled with care</div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">💼</div>
+            <div class="pillar-title">Professional</div>
+            <div class="pillar-sub">Corporate-grade service standard</div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">📞</div>
+            <div class="pillar-title">Always Available</div>
+            <div class="pillar-sub">Reach us via call, WhatsApp or email</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HOW IT WORKS ══════════ -->
+<section class="section section-alt" id="how">
+  <div class="container">
+    <div class="how-header reveal">
+      <div class="label" style="justify-content:center">How It Works</div>
+      <h2 class="section-title">Simple. Fast. Reliable.</h2>
+      <p class="section-sub">Getting your items delivered with KD Stores is straightforward. Just follow three easy steps.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-number">1</div>
+        <div class="step-icon">📋</div>
+        <div class="step-title">Request Delivery</div>
+        <div class="step-desc">Fill out our online delivery request form, call us, or send us a WhatsApp message. Tell us what you need delivered and where.</div>
+        <span class="step-note">Online or by call</span>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">2</div>
+        <div class="step-icon">📦</div>
+        <div class="step-title">Drop Off or Schedule Pickup</div>
+        <div class="step-desc">Bring your item to our office at ITC Park, Waterlines — or opt for our convenient pickup service at your location (extra charge applies).</div>
+        <span class="step-note">Pickup fee applies</span>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-number">3</div>
+        <div class="step-icon">🎯</div>
+        <div class="step-title">We Deliver Safely & On Time</div>
+        <div class="step-desc">We handle your item with full professionalism and deliver it safely to the final destination, keeping you informed throughout.</div>
+        <span class="step-note">Tracked & reliable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="label" style="justify-content:center">Our Services</div>
+      <h2 class="section-title">What We Deliver</h2>
+      <p class="section-sub">From personal parcels to large business consignments — we handle it all with the same level of care and professionalism.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">👤</div>
+        <div class="service-title">Personal Delivery</div>
+        <div class="service-desc">We help individuals send and receive all kinds of personal packages across Port Harcourt and beyond, safely and on schedule.</div>
+        <ul class="service-features">
+          <li>Documents & letters</li>
+          <li>Gifts & personal items</li>
+          <li>Online purchase deliveries</li>
+          <li>Household goods</li>
+          <li>Fragile items handled with care</li>
+        </ul>
+      </div>
+      <div class="service-card featured reveal">
+        <div class="service-icon">🏢</div>
+        <div class="service-title">Business Delivery</div>
+        <div class="service-desc">We partner with businesses to handle the movement of goods and products — reliably, professionally, and at scale.</div>
+        <ul class="service-features">
+          <li>Stock & inventory movement</li>
+          <li>Bulk goods & commercial items</li>
+          <li>Retail deliveries</li>
+          <li>Same-day business delivery</li>
+          <li>Recurring delivery arrangements</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏪</div>
+        <div class="service-title">Drop-Off Service</div>
+        <div class="service-desc">Visit our office at ITC Park, Waterlines, Port Harcourt. Hand us your item and we take it from there — simple and cost-effective.</div>
+        <ul class="service-features">
+          <li>No extra collection fee</li>
+          <li>Immediate processing</li>
+          <li>Secure item handling</li>
+          <li>Receipt confirmation provided</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🛵</div>
+        <div class="service-title">Pickup Service</div>
+        <div class="service-desc">Can't make it to our office? We'll come to you. Schedule a pickup from your home or business address at a convenient time.</div>
+        <ul class="service-features">
+          <li>We collect from your location</li>
+          <li>Flexible scheduling</li>
+          <li>Additional pickup charge applies</li>
+          <li>Available for individuals & businesses</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PRICING ══════════ -->
+<section class="section section-alt" id="pricing">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <div class="label" style="justify-content:center">Pricing</div>
+      <h2 class="section-title">Transparent, Distance-Based Pricing</h2>
+      <p class="section-sub" style="margin:0 auto">Our pricing is simple — the further the delivery, the more affordable we make it for you. No hidden charges.</p>
+    </div>
+    <div class="pricing-note-banner reveal">
+      <div class="pnb-icon">ℹ️</div>
+      <p>All prices are based on <strong>delivery distance from our office</strong> in Port Harcourt. Pickup service (collecting from your location) includes an <strong>additional charge</strong>. Final quotes are confirmed before delivery begins.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-range-label">Short Distance</div>
+        <div class="price-distance">Within Port Harcourt</div>
+        <div class="price-amount">₦2,000+</div>
+        <div class="price-from">Starting price</div>
+        <ul class="price-features">
+          <li>Within city deliveries</li>
+          <li>Same-day available</li>
+          <li>Individuals & businesses</li>
+          <li>Drop-off or pickup</li>
+        </ul>
+      </div>
+      <div class="price-card popular reveal">
+        <div class="popular-badge">Most Popular</div>
+        <div class="price-range-label">Medium Distance</div>
+        <div class="price-distance">Nearby States / Towns</div>
+        <div class="price-amount">₦3,500+</div>
+        <div class="price-from">Starting price</div>
+        <ul class="price-features">
+          <li>Inter-state deliveries</li>
+          <li>1–2 business days</li>
+          <li>Business consignments</li>
+          <li>Reliable & tracked</li>
+        </ul>
+      </div>
+      <div class="price-card reveal">
+        <div class="price-range-label">Long Distance</div>
+        <div class="price-distance">Cross-State / National</div>
+        <div class="price-amount">Custom</div>
+        <div class="price-from">Contact us for a quote</div>
+        <ul class="price-features">
+          <li>Nationwide delivery</li>
+          <li>Large or bulk items</li>
+          <li>Custom pricing available</li>
+          <li>Business contracts welcome</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pricing-disclaimer reveal">
+      <strong>Note:</strong> Prices above are starting estimates. Final cost depends on item size, weight, and exact destination. <strong>Contact us for a free quote →</strong> 08102522695
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REQUEST FORM ══════════ -->
+<section class="section form-section" id="request">
+  <div class="container">
+    <div class="form-grid">
+      <div class="reveal">
+        <div class="label">Request Delivery</div>
+        <h2 class="section-title">Ready to Send?<br>Let's Get It Done.</h2>
+        <p class="section-sub">Fill the form and we'll get back to you promptly with confirmation and pricing details.</p>
+        <div class="form-info-cards">
+          <div class="form-info-card">
+            <div class="fi-icon">⚡</div>
+            <div>
+              <div class="fi-title">Quick Response</div>
+              <div class="fi-sub">We respond to all requests within the hour</div>
+            </div>
+          </div>
+          <div class="form-info-card">
+            <div class="fi-icon">💰</div>
+            <div>
+              <div class="fi-title">Free Quote</div>
+              <div class="fi-sub">Get a cost estimate before committing</div>
+            </div>
+          </div>
+          <div class="form-info-card">
+            <div class="fi-icon">🔒</div>
+            <div>
+              <div class="fi-title">Safe & Insured</div>
+              <div class="fi-sub">Your items are in safe, professional hands</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="delivery-form">
+          <div class="form-title">Delivery Request Form</div>
+          <div class="form-subtitle">All fields marked * are required</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" placeholder="08XXXXXXXXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com (optional)">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Pickup / Drop-Off *</label>
+              <select>
+                <option value="">Select option</option>
+                <option>I will drop off at your office</option>
+                <option>Please pick up from my location (+fee)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Delivery Destination *</label>
+              <input type="text" placeholder="Town / City / Address">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Item Description *</label>
+            <textarea placeholder="Describe what you are sending (e.g. 2 boxes of electronics, documents, etc.)"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Preferred Delivery Date</label>
+            <input type="date">
+          </div>
+          <button class="form-submit" onclick="handleSubmit(this)">Submit Delivery Request →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div style="text-align:center" class="reveal">
+      <div class="label" style="justify-content:center">Contact Us</div>
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-sub" style="margin:0 auto">Have questions or need a quick quote? Reach us through any of the channels below — we're always available.</p>
+    </div>
+    <div class="contact-grid">
+      <a href="https://wa.me/2348102522695" target="_blank" class="contact-card reveal">
+        <div class="cc-icon-wrap green">💬</div>
+        <div class="cc-title">WhatsApp</div>
+        <div class="cc-value">08102522695</div>
+        <div class="cc-note">Chat with us instantly</div>
+      </a>
+      <a href="tel:+2348102522695" class="contact-card reveal">
+        <div class="cc-icon-wrap blue">📞</div>
+        <div class="cc-title">Phone Call</div>
+        <div class="cc-value">08102522695</div>
+        <div class="cc-note">Call us during business hours</div>
+      </a>
+      <a href="/cdn-cgi/l/email-protection#147d7a727b547f7067607b6671673a777b79" class="contact-card reveal">
+        <div class="cc-icon-wrap gold">✉️</div>
+        <div class="cc-title">Email</div>
+        <div class="cc-value"><span class="__cf_email__" data-cfemail="01686f676e416a6572756e7364722f626e6c">[email&#160;protected]</span></div>
+        <div class="cc-note">Send us a detailed enquiry</div>
+      </a>
+    </div>
+    <div class="address-bar reveal">
+      <div class="ab-icon">📍</div>
+      <div>
+        <div class="ab-title">Office Address</div>
+        <div class="ab-addr">ITC Park, Waterlines, Port Harcourt, Rivers State, Nigeria</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="f-logo">KD <span>Stores</span></div>
+        <p>Professional delivery services for individuals and businesses in Port Harcourt and beyond. Fast, reliable, and always on time.</p>
+        <div class="f-slogan">Fast & Reliable Delivery</div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#request">Request Delivery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+2348102522695">📞 08102522695</a></li>
+          <li><a href="https://wa.me/2348102522695">💬 WhatsApp Us</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#a4cdcac2cbe4cfc0d7d0cbd6c1d78ac7cbc9">✉️ <span class="__cf_email__" data-cfemail="cca5a2aaa38ca7a8bfb8a3bea9bfe2afa3a1">[email&#160;protected]</span></a></li>
+          <li><a href="#contact">📍 ITC Park, Waterlines, PH</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 KD Stores. All rights reserved. | Port Harcourt, Nigeria</p>
+      <div class="fb-right">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ FLOATING WHATSAPP ══════════ -->
+<a href="https://wa.me/2348102522695" target="_blank" class="float-wa" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.559 4.14 1.535 5.879L0 24l6.305-1.513A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.371l-.359-.214-3.744.898.934-3.626-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+</a>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+  navbar.classList.add('scrolled'); // always visible
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submission
+  function handleSubmit(btn) {
+    btn.textContent = '✅ Request Submitted!';
+    btn.style.background = '#16a34a';
+    setTimeout(() => {
+      btn.textContent = 'Submit Delivery Request →';
+      btn.style.background = '';
+    }, 3500);
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
